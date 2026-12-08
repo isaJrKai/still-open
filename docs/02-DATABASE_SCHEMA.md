@@ -36,6 +36,14 @@ This document defines the logical schema. The implementation agent must convert 
 - Unique active membership per institution/user or an equivalent constraint.
 - Revocation and suspension must immediately affect authorization.
 
+### membership_role_grants
+- id, institution_id, membership_id, role_id, scope_type, scope_id nullable, granted_by, granted_at, expires_at nullable, revoked_at nullable, reason nullable.
+- Each grant attaches a role to a specific active membership and an explicit scope: institution or department.
+- A department-scoped grant must reference a department in the same institution. An institution-scoped grant must not carry a department scope ID.
+- Do not store role authority only in a mutable client token. Effective permissions are resolved from current grants.
+- Revocations and expiry must affect authorization promptly and preserve historical grant events.
+- Enforce foreign keys and a uniqueness rule that prevents duplicate active grants for the same membership, role, and scope.
+
 ### membership_departments
 - membership_id, department_id, institution_id, created_at.
 - Composite constraints ensure that department and membership belong to the same institution.
